@@ -21,13 +21,15 @@ SALIDA = RAIZ / "datos" / "eventos.json"
 CACHE = RAIZ / "datos" / "cache.json"
 MADRID = ZoneInfo("Europe/Madrid")
 AGENTE = "CalendarioAdvientoDMM/1.0 (+https://github.com/TribuDMM)"
-VERSION_CACHE = 2
+VERSION_CACHE = 3
 MESES = {m: i + 1 for i, m in enumerate(
     ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto",
      "septiembre", "octubre", "noviembre", "diciembre"])}
+# La hora puede faltar o salir a medias («00») en los eventos sin hora: entonces
+# se coge igualmente el día de inicio y el de fin, y la hora se deja vacía.
 HORARIO = re.compile(
-    r"Hora de Comienzo\s+\w+,\s+(\w+)\s+(\d{1,2}),\s+(\d{4})\s+(\d{1,2}:\d{2})\s+"
-    r"Hora de Finalizaci[oó]n\s+\w+,\s+(\w+)\s+(\d{1,2}),\s+(\d{4})\s+(\d{1,2}:\d{2})")
+    r"Hora de Comienzo\s+\w+,\s+(\w+)\s+(\d{1,2}),\s+(\d{4})(?:\s+(\d{1,2}:\d{2})|\s+\d{1,2}(?![\d:]))?\s+"
+    r"Hora de Finalizaci[oó]n\s+\w+,\s+(\w+)\s+(\d{1,2}),\s+(\d{4})(?:\s+(\d{1,2}:\d{2}))?")
 
 
 def pedir(url, intentos=4, es_json=True):
@@ -56,8 +58,8 @@ def horario_de_la_ficha(enlace):
     return {
         "inicio": dt.date(int(ai), MESES[mi.lower()], int(di)).isoformat(),
         "fin": dt.date(int(af), MESES[mf.lower()], int(df)).isoformat(),
-        "hora": None if hi == "00:00" else hi.zfill(5),
-        "hora_fin": None if hf in ("00:00", hi) else hf.zfill(5),
+        "hora": None if not hi or hi == "00:00" else hi.zfill(5),
+        "hora_fin": None if not hf or hf in ("00:00", hi) else hf.zfill(5),
     }
 
 
