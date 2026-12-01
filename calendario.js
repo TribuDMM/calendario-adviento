@@ -90,24 +90,42 @@
     return verTodo || diaDeAdviento(n) <= estado.hoy;
   }
 
+  // Un mismo plan puede venir en varias fichas (una por sesión): se cuenta por título.
+  const clavePlan = (ev) => normal(ev.titulo) || String(ev.id);
+
+  // Reparte un plan principal por casilla, buscando variedad:
+  // 1) el plan que menos veces ha salido; 2) a igualdad, el que lleva más días sin salir;
+  // 3) el que empieza ese mismo día; 4) en «Todas», otra ciudad distinta a la del día anterior;
+  // 5) el más corto, con foto y con hora. Los planes largos (un mes entero) van rotando.
   function repartir() {
     const lista = estado.eventos.filter((ev) => enCiudad(ev, estado.ciudad));
-    const usados = new Set();
+    const usos = new Map();
+    const ultimoDia = new Map();
+    let ciudadAnterior = "";
     estado.reparto = [];
     for (let n = 1; n <= 24; n++) {
       const dia = diaDeAdviento(n);
+      const repiteCiudad = (ev) => !estado.ciudad && ciudadAnterior !== "" && ciudadesDe(ev)[0] === ciudadAnterior;
       const candidatos = lista
         .filter((ev) => ev.inicio <= dia && dia <= ev.fin)
         .sort((a, b) =>
-          usados.has(a.id) - usados.has(b.id) ||
+          (usos.get(clavePlan(a)) || 0) - (usos.get(clavePlan(b)) || 0) ||
+          (ultimoDia.get(clavePlan(a)) || 0) - (ultimoDia.get(clavePlan(b)) || 0) ||
           (b.inicio === dia) - (a.inicio === dia) ||
+          repiteCiudad(a) - repiteCiudad(b) ||
           diasEntre(a.inicio, a.fin) - diasEntre(b.inicio, b.fin) ||
           Boolean(b.imagen) - Boolean(a.imagen) ||
           Boolean(b.hora) - Boolean(a.hora)
         );
       const principal = candidatos[0] || null;
-      if (principal) usados.add(principal.id);
-      estado.reparto[n] = { dia, principal, otros: candidatos.slice(1, 5) };
+      if (principal) {
+        const k = clavePlan(principal);
+        usos.set(k, (usos.get(k) || 0) + 1);
+        ultimoDia.set(k, n);
+        ciudadAnterior = ciudadesDe(principal)[0] || "";
+      }
+      const otros = principal ? candidatos.filter((o) => clavePlan(o) !== clavePlan(principal)) : candidatos;
+      estado.reparto[n] = { dia, principal, otros: otros.slice(0, 4) };
     }
   }
 
@@ -340,7 +358,7 @@
   async function sumarRecientes(desde) {
     if (!desde) return [];
     const conocidos = new Set(estado.eventos.map((e) => e.id));
-    const recibidos = await conTiempo(`${WEB}/wp-json/wp/v2/events?modified_after=${encodeURIComponent(desde)}&per_page=20&_fields=id,link,title,event-location,event-type`);
+    const recibidos = await conTiempo(`${WEB}/wp-json/wp/v2/events?modified_after=${encodeURIComponent(desde)}&per_page=100&_fields=id,link,title,event-location,event-type`);
     if (!Array.isArray(recibidos)) return [];
     const lista = recibidos.filter((e) => !conocidos.has(e.id));
     if (!lista.length) return [];
