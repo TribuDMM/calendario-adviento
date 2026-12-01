@@ -1,0 +1,447 @@
+(() => {
+  "use strict";
+
+  const WEB = "https://www.demamiamami.com";
+  const AGENDA = `${WEB}/eventos-y-actividades-para-ninos/`;
+  const ORDEN = [7, 18, 3, 12, 24, 21, 1, 15, 9, 5, 22, 14, 19, 2, 10, 6, 17, 13, 4, 20, 11, 16, 8, 23];
+  const FORMA = { 24: "grande", 6: "ancha", 13: "ancha", 19: "ancha" };
+  const MESES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
+  const MESES_CORTOS = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"];
+  const DIAS = ["domingo", "lunes", "martes", "miércoles", "jueves", "viernes", "sábado"];
+  const IDEAS = [
+    "Salid a ver las luces del barrio y elegid entre todos el escaparate más bonito.",
+    "Montad una chocolatería en casa: chocolate caliente y cada uno elige con qué mojar.",
+    "Escribid o dibujad la carta y buscad un buzón para echarla juntos.",
+    "Visitad un belén y jugad a encontrar el animal más pequeño.",
+    "Tarde de cuentos de invierno en la biblioteca más cercana.",
+    "Haced adornos con lo que haya en casa: piñas, cartón, lana o pinzas.",
+    "Paseo por un mercadillo navideño y elegid vuestro puesto favorito.",
+    "Cine en el salón con mantas, palomitas y entradas hechas a mano.",
+  ];
+
+  const $ = (sel) => document.querySelector(sel);
+  const params = new URLSearchParams(location.search);
+  const verTodo = params.get("vista") === "todo";
+
+  const estado = {
+    anio: null,
+    hoy: null,
+    eventos: [],
+    ciudad: params.get("ciudad") || localStorage.getItem("dmm-adviento-ciudad") || "",
+    reparto: [],
+  };
+
+  function hoyEnMadrid() {
+    const forzado = params.get("hoy");
+    if (forzado && /^\d{4}-\d{2}-\d{2}$/.test(forzado)) return forzado;
+    return new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Madrid" }).format(new Date());
+  }
+
+  const iso = (anio, mes, dia) => `${anio}-${String(mes).padStart(2, "0")}-${String(dia).padStart(2, "0")}`;
+  const diaDeAdviento = (n) => iso(estado.anio, 12, n);
+
+  function diasEntre(a, b) {
+    return Math.round((Date.parse(`${b}T12:00:00Z`) - Date.parse(`${a}T12:00:00Z`)) / 86400000);
+  }
+
+  function fechaLarga(f) {
+    const d = new Date(`${f}T12:00:00Z`);
+    return `${DIAS[d.getUTCDay()]} ${d.getUTCDate()} de ${MESES[d.getUTCMonth()]}`;
+  }
+
+  function fechaCorta(f) {
+    const d = new Date(`${f}T12:00:00Z`);
+    return `${d.getUTCDate()} ${MESES_CORTOS[d.getUTCMonth()]}`;
+  }
+
+  const capital = (t) => t.charAt(0).toUpperCase() + t.slice(1);
+
+  function escapar(texto) {
+    return String(texto ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+  }
+
+  function normal(texto) {
+    return String(texto || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
+  }
+
+  function ciudadesDe(ev) {
+    return String(ev.ciudad || "").split(",").map((c) => c.trim()).filter(Boolean);
+  }
+
+  function enCiudad(ev, ciudad) {
+    return !ciudad || ciudadesDe(ev).some((c) => normal(c) === normal(ciudad));
+  }
+
+  function abiertas() {
+    try {
+      return new Set(JSON.parse(localStorage.getItem(`dmm-adviento-${estado.anio}`) || "[]"));
+    } catch {
+      return new Set();
+    }
+  }
+
+  function marcarAbierta(n) {
+    const set = abiertas();
+    set.add(n);
+    localStorage.setItem(`dmm-adviento-${estado.anio}`, JSON.stringify([...set]));
+  }
+
+  function sePuedeAbrir(n) {
+    return verTodo || diaDeAdviento(n) <= estado.hoy;
+  }
+
+  function repartir() {
+    const lista = estado.eventos.filter((ev) => enCiudad(ev, estado.ciudad));
+    const usados = new Set();
+    estado.reparto = [];
+    for (let n = 1; n <= 24; n++) {
+      const dia = diaDeAdviento(n);
+      const candidatos = lista
+        .filter((ev) => ev.inicio <= dia && dia <= ev.fin)
+        .sort((a, b) =>
+          usados.has(a.id) - usados.has(b.id) ||
+          (b.inicio === dia) - (a.inicio === dia) ||
+          diasEntre(a.inicio, a.fin) - diasEntre(b.inicio, b.fin) ||
+          Boolean(b.imagen) - Boolean(a.imagen) ||
+          Boolean(b.hora) - Boolean(a.hora)
+        );
+      const principal = candidatos[0] || null;
+      if (principal) usados.add(principal.id);
+      estado.reparto[n] = { dia, principal, otros: candidatos.slice(1, 5) };
+    }
+  }
+
+  function pintarCiudades() {
+    const desde = diaDeAdviento(1);
+    const hasta = diaDeAdviento(24);
+    const cuenta = new Map();
+    for (const ev of estado.eventos) {
+      if (ev.fin < desde || ev.inicio > hasta) continue;
+      for (const c of ciudadesDe(ev)) cuenta.set(c, (cuenta.get(c) || 0) + 1);
+    }
+    const ciudades = [...cuenta.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], "es"));
+    if (estado.ciudad && !ciudades.some(([c]) => normal(c) === normal(estado.ciudad))) estado.ciudad = "";
+
+    const caja = $("#ciudades");
+    caja.innerHTML = "";
+    const opciones = [["", "Todas"], ...ciudades.map(([c]) => [c, c])];
+    for (const [valor, texto] of opciones) {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "chip";
+      b.setAttribute("role", "radio");
+      b.setAttribute("aria-checked", String(normal(valor) === normal(estado.ciudad)));
+      b.textContent = texto;
+      b.addEventListener("click", () => {
+        estado.ciudad = valor;
+        localStorage.setItem("dmm-adviento-ciudad", valor);
+        pintarCiudades();
+        repartir();
+        pintarCalendario();
+      });
+      caja.appendChild(b);
+    }
+  }
+
+  function pintarCalendario() {
+    const caja = $("#calendario");
+    const vistas = abiertas();
+    caja.innerHTML = "";
+    for (const n of ORDEN) {
+      const { dia, principal } = estado.reparto[n];
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = `casilla ${FORMA[n] || ""}`;
+      b.dataset.dia = n;
+      const abrible = sePuedeAbrir(n);
+      const esHoy = dia === estado.hoy;
+      const yaAbierta = abrible && vistas.has(n);
+      let etiqueta = "";
+
+      if (!abrible) {
+        b.classList.add("cerrada");
+        const faltan = diasEntre(estado.hoy, dia);
+        etiqueta = faltan === 1 ? "Mañana" : `Faltan ${faltan} días`;
+        b.setAttribute("aria-label", `Casilla ${n}, cerrada. ${etiqueta}.`);
+      } else if (yaAbierta) {
+        b.classList.add("abierta");
+        if (principal?.imagen) b.style.setProperty("--foto", `url("${principal.imagen.replace(/"/g, "%22")}")`);
+        etiqueta = principal ? principal.titulo : "Plan en casa";
+        b.setAttribute("aria-label", `Casilla ${n}, abierta: ${etiqueta}`);
+      } else {
+        etiqueta = esHoy ? "¡Ábrela!" : "Sin abrir";
+        b.setAttribute("aria-label", `Casilla ${n}. ${esHoy ? "Es la de hoy." : ""}`);
+      }
+      if (esHoy) b.classList.add("hoy");
+
+      b.innerHTML = `<span class="numero">${n}</span><span class="etiqueta">${escapar(etiqueta)}</span>`;
+      b.addEventListener("click", () => abrir(n, true));
+      caja.appendChild(b);
+    }
+
+    const total = Math.min(24, Math.max(0, verTodo ? 24 : diasEntre(diaDeAdviento(1), estado.hoy) + 1));
+    const hechas = [...vistas].filter((n) => sePuedeAbrir(n)).length;
+    $("#progreso").textContent = total ? `Llevas ${hechas} de ${total} casillas abiertas en este móvil.` : "";
+  }
+
+  function pintarCuenta() {
+    const primera = diaDeAdviento(1);
+    const nochebuena = diaDeAdviento(24);
+    let texto;
+    if (estado.hoy < primera) {
+      const faltan = diasEntre(estado.hoy, primera);
+      texto = faltan === 1 ? "Mañana se abre la primera casilla" : `Faltan ${faltan} días para la primera casilla`;
+    } else if (estado.hoy <= nochebuena) {
+      const faltan = diasEntre(estado.hoy, nochebuena);
+      const n = Number(estado.hoy.slice(8));
+      texto = faltan === 0 ? "¡Hoy es Nochebuena! Se abre la última casilla" : `Hoy se abre la casilla ${n} · faltan ${faltan} ${faltan === 1 ? "día" : "días"} para Nochebuena`;
+    } else {
+      texto = "¡Feliz Navidad! Todas las casillas están abiertas";
+    }
+    $("#cuenta").textContent = texto;
+  }
+
+  function cuandoEs(ev, dia) {
+    const partes = [];
+    const finTexto = fechaCorta(ev.fin) + (Number(ev.fin.slice(0, 4)) !== estado.anio ? ` de ${ev.fin.slice(0, 4)}` : "");
+    if (ev.inicio === ev.fin) partes.push(capital(fechaLarga(ev.inicio)));
+    else if (ev.inicio < dia) partes.push(`Hasta el ${finTexto}`);
+    else partes.push(`Del ${fechaCorta(ev.inicio)} al ${finTexto}`);
+    if (ev.hora && ev.hora_fin) partes.push(`de ${ev.hora} a ${ev.hora_fin}h`);
+    else if (ev.hora) partes.push(`a las ${ev.hora}h`);
+    return partes.join(", ");
+  }
+
+  function fichaHTML(n) {
+    const { dia, principal: ev, otros } = estado.reparto[n];
+    const titulo = `<p class="ficha-dia">${escapar(capital(fechaLarga(dia)))}</p>`;
+
+    if (!ev) {
+      const sitio = estado.ciudad ? ` en ${escapar(estado.ciudad)}` : "";
+      return `
+        <div class="ficha-sin-foto">${n}</div>
+        <div class="ficha">
+          ${titulo}
+          <h2 id="ventana-titulo">Hoy, plan en familia</h2>
+          <p class="idea">${escapar(IDEAS[(n - 1) % IDEAS.length])}</p>
+          <p class="ficha-texto">Para este día todavía no tenemos un plan publicado${sitio}. Vamos subiendo planes nuevos a la agenda y la casilla se llenará sola.</p>
+          <div class="botones">
+            <a class="boton" href="${AGENDA}" target="_blank" rel="noopener">Ver la agenda</a>
+            <button class="boton secundario" type="button" data-compartir="${n}">Compartir</button>
+          </div>
+        </div>`;
+    }
+
+    const foto = ev.imagen
+      ? `<img class="ficha-foto" src="${escapar(ev.imagen)}" alt="" loading="lazy">`
+      : `<div class="ficha-sin-foto">${n}</div>`;
+    const datos = [
+      `<li><span class="icono" aria-hidden="true">◷</span><span><strong>Cuándo:</strong> ${escapar(cuandoEs(ev, dia))}</span></li>`,
+    ];
+    if (ev.lugar || ev.ciudad) {
+      const lugar = [ev.lugar, ev.ciudad && !normal(ev.lugar).includes(normal(ev.ciudad)) ? ev.ciudad : ""].filter(Boolean).join(" · ");
+      datos.push(`<li><span class="icono" aria-hidden="true">⌖</span><span><strong>Dónde:</strong> ${escapar(lugar)}</span></li>`);
+    }
+    if (ev.categoria) datos.push(`<li><span class="icono" aria-hidden="true">✦</span><span>${escapar(ev.categoria)}${ev.gratis ? ' <span class="sello">Gratis</span>' : ""}</span></li>`);
+    else if (ev.gratis) datos.push(`<li><span class="icono" aria-hidden="true">✦</span><span class="sello">Gratis</span></li>`);
+
+    const entradas = ev.entradas && !ev.entradas.startsWith(WEB)
+      ? `<a class="boton secundario" href="${escapar(ev.entradas)}" target="_blank" rel="noopener">Entradas</a>`
+      : "";
+
+    const mas = otros.length
+      ? `<div class="otros"><h3>Más planes ese día</h3><ul>${otros.map((o) => `
+          <li><a href="${escapar(o.enlace)}" target="_blank" rel="noopener">
+            ${o.imagen ? `<img src="${escapar(o.imagen)}" alt="" loading="lazy">` : ""}
+            <span>${escapar(o.titulo)}<small>${escapar([o.ciudad, o.hora ? `${o.hora}h` : ""].filter(Boolean).join(" · "))}</small></span>
+          </a></li>`).join("")}</ul></div>`
+      : "";
+
+    return `
+      ${foto}
+      <div class="ficha">
+        ${titulo}
+        <h2 id="ventana-titulo">${escapar(ev.titulo)}</h2>
+        <ul class="datos">${datos.join("")}</ul>
+        ${ev.texto ? `<p class="ficha-texto">${escapar(ev.texto)}</p>` : ""}
+        <div class="botones">
+          <a class="boton" href="${escapar(ev.enlace)}" target="_blank" rel="noopener">Ver el plan</a>
+          ${entradas}
+          <button class="boton secundario" type="button" data-compartir="${n}">Compartir</button>
+        </div>
+        ${mas}
+      </div>`;
+  }
+
+  function avisar(texto) {
+    const a = $("#aviso");
+    a.textContent = texto;
+    a.classList.add("visible");
+    clearTimeout(avisar.t);
+    avisar.t = setTimeout(() => a.classList.remove("visible"), 2600);
+  }
+
+  function abrir(n, desdeClick) {
+    if (!estado.reparto[n]) return;
+    if (!sePuedeAbrir(n)) {
+      if (desdeClick) {
+        const faltan = diasEntre(estado.hoy, diaDeAdviento(n));
+        avisar(faltan === 1 ? "Esta casilla se abre mañana" : `Esta casilla se abre dentro de ${faltan} días`);
+      }
+      return;
+    }
+    marcarAbierta(n);
+    $("#ventana-cuerpo").innerHTML = fichaHTML(n);
+    const v = $("#ventana");
+    if (!v.open) v.showModal();
+    if (desdeClick) history.replaceState(null, "", `${location.pathname}${location.search}#dia-${n}`);
+    pintarCalendario();
+  }
+
+  async function compartir(n) {
+    const { principal } = estado.reparto[n];
+    const url = `${location.origin}${location.pathname}#dia-${n}`;
+    const titulo = principal ? `Casilla ${n}: ${principal.titulo}` : `Casilla ${n} del Calendario de Adviento`;
+    try {
+      if (navigator.share) {
+        await navigator.share({ title: titulo, text: "Calendario de Adviento de De Mami a Mami", url });
+        return;
+      }
+      await navigator.clipboard.writeText(url);
+      avisar("Enlace copiado");
+    } catch {
+      /* compartir cancelado */
+    }
+  }
+
+  async function conTiempo(url, ms = 8000) {
+    const ctrl = new AbortController();
+    const t = setTimeout(() => ctrl.abort(), ms);
+    try {
+      const r = await fetch(url, { signal: ctrl.signal });
+      if (!r.ok) throw new Error(r.status);
+      return await r.json();
+    } finally {
+      clearTimeout(t);
+    }
+  }
+
+  function limpiar(html) {
+    const d = document.createElement("div");
+    d.innerHTML = html || "";
+    return (d.textContent || "").replace(/\s+/g, " ").trim();
+  }
+
+  function resumen(texto, largo = 260) {
+    if (texto.length <= largo) return texto;
+    return texto.slice(0, largo).replace(/\s+\S*$/, "").replace(/[,.;:]$/, "") + "…";
+  }
+
+  async function sumarRecientes(desde) {
+    if (!desde) return [];
+    const conocidos = new Set(estado.eventos.map((e) => e.id));
+    const recibidos = await conTiempo(`${WEB}/wp-json/wp/v2/events?modified_after=${encodeURIComponent(desde)}&per_page=20&_fields=id,link,title,event-location,event-type`);
+    if (!Array.isArray(recibidos)) return [];
+    const lista = recibidos.filter((e) => !conocidos.has(e.id));
+    if (!lista.length) return [];
+    const ids = [...new Set(lista.flatMap((e) => [...(e["event-location"] || []), ...(e["event-type"] || [])]))];
+    const [lugares, tipos] = await Promise.all([
+      conTiempo(`${WEB}/wp-json/wp/v2/event-location?include=${ids.join(",")}&per_page=100&_fields=id,name`).catch(() => []),
+      conTiempo(`${WEB}/wp-json/wp/v2/event-type?include=${ids.join(",")}&per_page=100&_fields=id,name`).catch(() => []),
+    ]);
+    const nombre = new Map([...lugares, ...tipos].map((t) => [t.id, limpiar(t.name)]));
+    const detalles = await Promise.all(lista.map((e) =>
+      conTiempo(`${WEB}/wp-json/get_event_details/v1/data/${e.id}/0`).catch(() => null)));
+    // Este punto de la web no da bien la hora ni el día de fin: hasta la siguiente
+    // revisión del calendario el evento nuevo entra como plan de un día y sin hora.
+    return lista.map((e, i) => {
+      const d = detalles[i];
+      const inicio = d && /^\d{4}-\d{2}-\d{2}/.test(d.event_start_date || "") ? d.event_start_date.slice(0, 10) : null;
+      if (!inicio) return null;
+      const texto = limpiar(d.event_desc);
+      return {
+        id: e.id,
+        titulo: limpiar(e.title?.rendered),
+        enlace: e.link,
+        inicio,
+        fin: inicio,
+        hora: null,
+        hora_fin: null,
+        lugar: limpiar(d.event_loc),
+        ciudad: (e["event-location"] || []).map((id) => nombre.get(id)).filter(Boolean).join(", "),
+        categoria: (e["event-type"] || []).map((id) => nombre.get(id)).filter(Boolean).join(", "),
+        imagen: d.event_img_url || "",
+        entradas: d.event_tcket_url || "",
+        organiza: limpiar(d.hosted_by),
+        texto: resumen(texto),
+        gratis: /\b(gratis|gratuit[oa]s?|entrada libre|sin coste)\b/i.test(texto),
+      };
+    }).filter(Boolean);
+  }
+
+  function mezclar(nuevos) {
+    if (!nuevos.length) return false;
+    const porId = new Map(estado.eventos.map((e) => [e.id, e]));
+    for (const ev of nuevos) porId.set(ev.id, ev);
+    estado.eventos = [...porId.values()];
+    return true;
+  }
+
+  function pintarTodo() {
+    pintarCuenta();
+    pintarCiudades();
+    repartir();
+    pintarCalendario();
+  }
+
+  function abrirDesdeEnlace() {
+    const m = location.hash.match(/^#dia-(\d{1,2})$/);
+    if (m) abrir(Number(m[1]), false);
+  }
+
+  async function empezar() {
+    estado.hoy = hoyEnMadrid();
+    const [a, m] = estado.hoy.split("-").map(Number);
+    estado.anio = m >= 10 ? a : a - 1;
+
+    let datos = { eventos: [] };
+    try {
+      datos = await conTiempo(`datos/eventos.json?v=${estado.hoy}-${new Date().getHours()}`, 15000);
+    } catch {
+      avisar("No se han podido cargar los planes");
+    }
+    if (datos.anio) estado.anio = datos.anio;
+    estado.eventos = datos.eventos || [];
+    if (datos.actualizado) {
+      const d = new Date(datos.actualizado);
+      $("#actualizado").textContent = `Planes revisados el ${d.getDate()} de ${MESES[d.getMonth()]} a las ${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}h.`;
+    }
+    pintarTodo();
+    abrirDesdeEnlace();
+
+    try {
+      if (mezclar(await sumarRecientes(datos.ultimo_cambio_web))) {
+        pintarCiudades();
+        repartir();
+        pintarCalendario();
+      }
+    } catch {
+      /* si la web tarda, nos quedamos con la copia del día */
+    }
+  }
+
+  document.addEventListener("click", (e) => {
+    const cerrar = e.target.closest("[data-cerrar]");
+    if (cerrar || e.target === $("#ventana")) $("#ventana").close();
+    const comp = e.target.closest("[data-compartir]");
+    if (comp) compartir(Number(comp.dataset.compartir));
+  });
+
+  $("#ventana").addEventListener("close", () => {
+    if (location.hash) history.replaceState(null, "", `${location.pathname}${location.search}`);
+  });
+
+  window.addEventListener("hashchange", abrirDesdeEnlace);
+
+  empezar();
+})();

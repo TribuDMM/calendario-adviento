@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Calendario de Adviento · De Mami a Mami</title>
+  <meta name="description" content="Un plan para ir con peques cada día del 1 al 24 de diciembre, sacado de la agenda de De Mami a Mami.">
+  <meta name="theme-color" content="#7EB9C3">
+  <meta property="og:title" content="Calendario de Adviento · De Mami a Mami">
+  <meta property="og:description" content="Cada día se abre una casilla con un plan para ir con peques.">
+  <meta property="og:image" content="https://www.demamiamami.com/wp-content/uploads/2022/02/cropped-logo-de-mami-a-mami-copy-270x270.png">
+  <link rel="icon" href="https://www.demamiamami.com/wp-content/uploads/2022/02/cropped-logo-de-mami-a-mami-copy-32x32.png" sizes="32x32">
+  <link rel="apple-touch-icon" href="https://www.demamiamami.com/wp-content/uploads/2022/02/cropped-logo-de-mami-a-mami-copy-180x180.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+  <div class="nieve" aria-hidden="true"></div>
+
+  <header class="barra">
+    <a class="logo" href="https://www.demamiamami.com/" aria-label="De Mami a Mami">
+      <img src="https://www.demamiamami.com/wp-content/uploads/2022/11/logo-de-mami-a-mami.png" alt="De Mami a Mami" width="148" height="70">
+    </a>
+    <a class="barra-enlace" href="https://www.demamiamami.com/eventos-y-actividades-para-ninos/">Toda la agenda</a>
+  </header>
+
+  <main>
+    <section class="portada">
+      <p class="antetitulo">Tribu De Mami a Mami</p>
+      <h1>Calendario de Adviento</h1>
+      <p class="entradilla">Cada día, del 1 al 24 de diciembre, se abre una casilla con un plan para ir con peques. Los planes salen de nuestra agenda.</p>
+      <p class="cuenta" id="cuenta"></p>
+    </section>
+
+    <section class="ciudades" aria-label="Tu ciudad">
+      <p class="ciudades-titulo">Tu Ciudad</p>
+      <div class="chips" id="ciudades" role="radiogroup"></div>
+    </section>
+
+    <div class="puntos" aria-hidden="true"></div>
+
+    <section class="calendario" id="calendario" aria-label="Casillas del 1 al 24 de diciembre">
+      <p class="cargando">Preparando las casillas…</p>
+    </section>
+
+    <p class="progreso" id="progreso"></p>
+  </main>
+
+  <footer class="pie">
+    <p>Los planes salen de la agenda de <a href="https://www.demamiamami.com/eventos-y-actividades-para-ninos/">De Mami a Mami</a>. Las fechas y los precios pueden cambiar, consulta la ficha antes de ir.</p>
+    <p class="pie-actualizado" id="actualizado"></p>
+  </footer>
+
+  <dialog class="ventana" id="ventana" aria-labelledby="ventana-titulo">
+    <button class="cerrar" type="button" data-cerrar aria-label="Cerrar">×</button>
+    <div id="ventana-cuerpo"></div>
+  </dialog>
+
+  <div class="aviso" id="aviso" role="status" aria-live="polite"></div>
+
+  <script src="calendario.js" defer></script>
+</body>
+</html>
