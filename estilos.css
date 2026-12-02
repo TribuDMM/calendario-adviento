@@ -101,32 +101,60 @@ h1 {
 
 .cuenta:empty { display: none; }
 
-.ciudades { text-align: center; margin-top: 18px; }
+.ciudades {
+  text-align: center;
+  margin: 28px auto 0;
+  max-width: 560px;
+  padding: 18px 20px 20px;
+  background: var(--blanco);
+  border-radius: var(--radio);
+  box-shadow: var(--sombra);
+}
 
 .ciudades-titulo {
-  margin: 0 0 8px;
+  margin: 0;
   font-weight: 700;
-  font-size: 0.95rem;
+  font-size: 1.05rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.ciudades-titulo .icono {
+  color: var(--turquesa-fuerte);
+  font-size: 1.1em;
+}
+
+.ciudades-ayuda {
+  margin: 4px 0 14px;
+  color: var(--gris);
+  font-size: 0.9rem;
 }
 
 .chips {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 8px;
+  gap: 10px;
 }
 
 .chip {
   font: inherit;
-  font-weight: 600;
-  font-size: 0.95rem;
-  color: var(--tinta);
-  background: var(--blanco);
-  border: 1px solid #d5e3e6;
+  font-weight: 700;
+  font-size: 1rem;
+  color: var(--turquesa-fuerte);
+  background: var(--turquesa-suave);
+  border: 2px solid var(--turquesa-suave);
   border-radius: 999px;
-  padding: 6px 14px;
+  padding: 8px 18px;
   cursor: pointer;
+  transition: border-color 0.15s, transform 0.1s;
 }
+
+.chip:hover { border-color: var(--turquesa); }
+
+.chip:active { transform: scale(0.97); }
 
 .chip[aria-checked="true"] {
   background: var(--turquesa);
