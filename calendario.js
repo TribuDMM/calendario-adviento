@@ -118,6 +118,10 @@
   // Un mismo plan puede venir en varias fichas (una por sesión): se cuenta por título.
   const clavePlan = (ev) => normal(ev.titulo) || String(ev.id);
 
+  // Un plan largo no puede ocupar el calendario: como mucho dos casillas.
+  // Si ese día ya no queda otro, la casilla pasa a plan en casa.
+  const TOPE = 2;
+
   // Reparte un plan principal por casilla, buscando variedad:
   // 1) el plan que menos veces ha salido; 2) a igualdad, el que lleva más días sin salir;
   // 3) el que empieza ese mismo día; 4) en «Todas», otra ciudad distinta a la del día anterior;
@@ -132,7 +136,7 @@
       const dia = diaDeAdviento(n);
       const repiteCiudad = (ev) => !estado.ciudad && ciudadAnterior !== "" && ciudadesDe(ev)[0] === ciudadAnterior;
       const candidatos = lista
-        .filter((ev) => ev.inicio <= dia && dia <= ev.fin)
+        .filter((ev) => ev.inicio <= dia && dia <= ev.fin && (usos.get(clavePlan(ev)) || 0) < TOPE)
         .sort((a, b) =>
           (usos.get(clavePlan(a)) || 0) - (usos.get(clavePlan(b)) || 0) ||
           (ultimoDia.get(clavePlan(a)) || 0) - (ultimoDia.get(clavePlan(b)) || 0) ||
