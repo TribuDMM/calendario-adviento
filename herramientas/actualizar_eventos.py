@@ -11,6 +11,7 @@ import re
 import sys
 import time
 import urllib.error
+import urllib.parse
 import urllib.request
 from pathlib import Path
 from zoneinfo import ZoneInfo
@@ -22,6 +23,15 @@ CACHE = RAIZ / "datos" / "cache.json"
 MADRID = ZoneInfo("Europe/Madrid")
 AGENTE = "CalendarioAdvientoDMM/1.0 (+https://github.com/TribuDMM)"
 VERSION_CACHE = 3
+# Páginas de las que sacamos los planes. El calendario no enlaza nunca a ellas: si
+# el enlace de entradas apunta ahí, se deja vacío y la ficha se abre en De Mami a
+# Mami. Solo se guarda el enlace cuando lleva a la web oficial del sitio o a una
+# venta de entradas de verdad.
+AGENDAS_AJENAS = (
+    "mmalaga.es", "planastico.com", "mundomenudo.com", "valenkids.com",
+    "valenciaextra.com", "planomato.com", "ladiversiva.com", "agendamenuda.es",
+    "yuzin.com",
+)
 MESES = {m: i + 1 for i, m in enumerate(
     ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto",
      "septiembre", "octubre", "noviembre", "diciembre"])}
@@ -94,6 +104,22 @@ def fecha(valor):
         return None
 
 
+def enlace_entradas(url):
+    """El enlace de entradas, solo si merece la pena enseñarlo.
+
+    Tiene que ser de fuera (dentro ya está «Ver el plan») y no puede ser una de
+    las agendas de las que sacamos los planes. Si no vale, devuelve "" y la ficha
+    del calendario se queda sin el botón «Entradas».
+    """
+    url = (url or "").strip()
+    if not url or url.startswith(WEB):
+        return ""
+    host = (urllib.parse.urlsplit(url).hostname or "").lower()
+    if any(host == d or host.endswith("." + d) for d in AGENDAS_AJENAS):
+        return ""
+    return url
+
+
 def es_gratis(texto):
     return bool(re.search(r"\b(gratis|gratuit[oa]s?|entrada libre|sin coste)\b", texto or "", re.I))
 
@@ -136,7 +162,7 @@ def main():
                 "hora_fin": None,
                 "lugar": limpio(det.get("event_loc")),
                 "imagen": det.get("event_img_url") or "",
-                "entradas": det.get("event_tcket_url") or "",
+                "entradas": enlace_entradas(det.get("event_tcket_url")),
                 "organiza": limpio(det.get("hosted_by")),
                 "texto": resumen(det.get("event_desc")),
                 "gratis": es_gratis(det.get("event_desc")),
@@ -176,7 +202,8 @@ def main():
             "ciudad": ", ".join(ciudades[c] for c in ev.get("event-location", []) if c in ciudades),
             "categoria": ", ".join(tipos[t] for t in ev.get("event-type", []) if t in tipos),
             "imagen": guardado.get("imagen"),
-            "entradas": guardado.get("entradas"),
+            # Otra vez por el filtro, por si el caché viene de antes de ponerlo.
+            "entradas": enlace_entradas(guardado.get("entradas")),
             "organiza": guardado.get("organiza"),
             "texto": guardado.get("texto"),
             "gratis": guardado.get("gratis"),

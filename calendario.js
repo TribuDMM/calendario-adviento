@@ -3,7 +3,16 @@
 
   const WEB = "https://www.demamiamami.com";
   const AGENDA = `${WEB}/eventos-y-actividades-para-ninos/`;
-  const ORDEN = [7, 18, 3, 12, 24, 21, 1, 15, 9, 5, 22, 14, 19, 2, 10, 6, 17, 13, 4, 20, 11, 16, 8, 23];
+  // Páginas de las que sacamos los planes. El calendario no enlaza nunca a ellas:
+  // si el enlace de entradas apunta ahí, no se pone el botón «Entradas» y el plan
+  // se abre en De Mami a Mami con «Ver el plan». El botón solo sale cuando lleva a
+  // la web oficial del sitio o a una venta de entradas de verdad.
+  const AGENDAS_AJENAS = [
+    "mmalaga.es", "planastico.com", "mundomenudo.com", "valenkids.com",
+    "valenciaextra.com", "planomato.com", "ladiversiva.com", "agendamenuda.es",
+    "yuzin.com",
+  ];
+  const ORDEN =[7, 18, 3, 12, 24, 21, 1, 15, 9, 5, 22, 14, 19, 2, 10, 6, 17, 13, 4, 20, 11, 16, 8, 23];
   const FORMA = { 24: "grande", 6: "ancha", 13: "ancha", 19: "ancha" };
   const MESES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
   const MESES_CORTOS = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"];
@@ -62,6 +71,22 @@
 
   function normal(texto) {
     return String(texto || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
+  }
+
+  // Devuelve el enlace de entradas solo si vale la pena enseñarlo: tiene que ser
+  // de fuera (dentro ya está «Ver el plan») y no puede ser una agenda ajena.
+  // Si no vale, devuelve "" y la ficha se queda sin el botón «Entradas».
+  function enlaceEntradas(url) {
+    const limpio = String(url || "").trim();
+    if (!limpio || limpio.startsWith(WEB)) return "";
+    let host;
+    try {
+      host = new URL(limpio, WEB).hostname.toLowerCase();
+    } catch {
+      return "";
+    }
+    const ajena = AGENDAS_AJENAS.some((d) => host === d || host.endsWith(`.${d}`));
+    return ajena ? "" : limpio;
   }
 
   function ciudadesDe(ev) {
@@ -263,8 +288,9 @@
     if (ev.categoria) datos.push(`<li><span class="icono" aria-hidden="true">✦</span><span>${escapar(ev.categoria)}${ev.gratis ? ' <span class="sello">Gratis</span>' : ""}</span></li>`);
     else if (ev.gratis) datos.push(`<li><span class="icono" aria-hidden="true">✦</span><span class="sello">Gratis</span></li>`);
 
-    const entradas = ev.entradas && !ev.entradas.startsWith(WEB)
-      ? `<a class="boton secundario" href="${escapar(ev.entradas)}" target="_blank" rel="noopener">Entradas</a>`
+    const url = enlaceEntradas(ev.entradas);
+    const entradas = url
+      ? `<a class="boton secundario" href="${escapar(url)}" target="_blank" rel="noopener">Entradas</a>`
       : "";
 
     const mas = otros.length
@@ -389,7 +415,7 @@
         ciudad: (e["event-location"] || []).map((id) => nombre.get(id)).filter(Boolean).join(", "),
         categoria: (e["event-type"] || []).map((id) => nombre.get(id)).filter(Boolean).join(", "),
         imagen: d.event_img_url || "",
-        entradas: d.event_tcket_url || "",
+        entradas: enlaceEntradas(d.event_tcket_url),
         organiza: limpiar(d.hosted_by),
         texto: resumen(texto),
         gratis: /\b(gratis|gratuit[oa]s?|entrada libre|sin coste)\b/i.test(texto),
