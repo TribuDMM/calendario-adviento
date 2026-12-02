@@ -17,16 +17,39 @@
   const MESES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
   const MESES_CORTOS = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"];
   const DIAS = ["domingo", "lunes", "martes", "miércoles", "jueves", "viernes", "sábado"];
-  const IDEAS = [
-    "Salid a ver las luces del barrio y elegid entre todos el escaparate más bonito.",
-    "Montad una chocolatería en casa: chocolate caliente y cada uno elige con qué mojar.",
-    "Escribid o dibujad la carta y buscad un buzón para echarla juntos.",
-    "Visitad un belén y jugad a encontrar el animal más pequeño.",
-    "Tarde de cuentos de invierno en la biblioteca más cercana.",
-    "Haced adornos con lo que haya en casa: piñas, cartón, lana o pinzas.",
-    "Paseo por un mercadillo navideño y elegid vuestro puesto favorito.",
-    "Cine en el salón con mantas, palomitas y entradas hechas a mano.",
-  ];
+  // Si un día no queda un plan distinto, la casilla propone una salida.
+  // No es un evento de la agenda: no lleva hora ni entradas inventadas.
+  const CULTURA = {
+    Granada: [
+      { titulo: "Paseo por la Alhambra con niños", lugar: "Alhambra y Generalife, Granada", enlace: "https://www.alhambra-patronato.es/", texto: "Los jardines del Generalife se hacen sin prisa. Hay fuentes, setos y sitios para parar. Conviene mirar antes si hace falta entrada." },
+      { titulo: "Una peli infantil de Navidad en el cine", lugar: "El cine que tengáis cerca, Granada", texto: "Mirad la cartelera de hoy y elegid la de dibujos. Palomitas y, si apetece, el belén del centro al salir." },
+      { titulo: "Parque de las Ciencias", lugar: "Parque de las Ciencias, Granada", enlace: "https://www.parqueciencias.com/", texto: "Una mañana de museo para tocar y probar. Si el día está bueno, el exterior también da para un rato." },
+      { titulo: "Atardecer en el mirador de San Nicolás", lugar: "Mirador de San Nicolás, Albaicín", texto: "Subid con tiempo, parad a mirar la Alhambra y bajad por donde las piernas aguanten. El chocolate, al volver." },
+      { titulo: "Bajada por la Cuesta del Rey Chico", lugar: "Albaicín, Granada", texto: "Un paseo corto entre el Albaicín y el Paseo de los Tristes. Mejor de día y con calzado que no resbale." },
+      { titulo: "Tarde en el Parque García Lorca", lugar: "Parque Federico García Lorca, Granada", texto: "Para correr, merendar en un banco y volver a casa sin más plan. Sirve si el día anterior ya hubo espectáculo." },
+      { titulo: "Luces y belenes del centro", lugar: "Centro de Granada", texto: "Una vuelta por las calles del centro a ver luces y belenes. Cada uno elige el que más le guste y se vota al final." },
+      { titulo: "Jardines del Carmen de los Mártires", lugar: "Carmen de los Mártires, Granada", texto: "Jardines en alto, con vistas. Se recorren despacio y se acaba cuando los peques pidan merendar." },
+      { titulo: "Cuentos en la biblioteca", lugar: "La biblioteca más cercana, Granada", texto: "Pasad por la biblioteca del barrio y preguntaos si hoy hay cuentos. Si no hay, elegid uno y lo leéis allí mismo." },
+    ],
+    Málaga: [
+      { titulo: "La Alcazaba con niños", lugar: "Alcazaba, Málaga", texto: "Murallas, patios y vistas al puerto. Se hace en un rato corto y se baja andando hacia el centro." },
+      { titulo: "Una peli infantil de Navidad en el cine", lugar: "El cine que tengáis cerca, Málaga", texto: "Mirad la cartelera de hoy y elegid la de dibujos. Al salir, las luces del centro si todavía hay ganas." },
+      { titulo: "Paseo por el Palmeral de las Sorpresas", lugar: "Muelle Uno, Málaga", texto: "Un paseo llano junto al mar, con sitio para sentarse. Sirve aunque haga aire, si vais abrigados." },
+      { titulo: "Teatro Romano y una vuelta por el centro", lugar: "Teatro Romano, Málaga", texto: "Se mira desde fuera o se entra si está abierto. Luego, calle Larios hasta que alguien pida un chocolate." },
+    ],
+    Valencia: [
+      { titulo: "Museo de las Ciencias con niños", lugar: "Ciudad de las Artes y las Ciencias, Valencia", enlace: "https://www.cac.es/", texto: "Una mañana para mirar y probar cosas. Si no da para todo el recinto, con el museo basta." },
+      { titulo: "Una peli infantil de Navidad en el cine", lugar: "El cine que tengáis cerca, Valencia", texto: "Mirad la cartelera de hoy y elegid la de dibujos. Mejor la sesión de la tarde, que la mañana da para el parque." },
+      { titulo: "Bici o paseo por el Jardín del Turia", lugar: "Jardín del Turia, Valencia", texto: "El río es llano y largo. Elegid un tramo corto, llevad agua y volved por donde habéis venido." },
+      { titulo: "Bioparc, si apetece un zoo", lugar: "Bioparc, Valencia", enlace: "https://bioparcvalencia.es/", texto: "Para un día entero. Mirad el horario antes de salir y dejad la comida resuelta." },
+    ],
+    "": [
+      { titulo: "Una peli infantil de Navidad en el cine", lugar: "El cine que tengáis cerca", texto: "Mirad la cartelera de hoy y elegid la de dibujos." },
+      { titulo: "Luces del barrio", lugar: "Vuestro barrio", texto: "Salid a ver las luces y elegid entre todos el escaparate más bonito." },
+      { titulo: "Un belén para buscar el detalle", lugar: "El belén que tengáis más cerca", texto: "Visitad un belén y jugad a encontrar el animal más pequeño." },
+      { titulo: "Cuentos en la biblioteca", lugar: "La biblioteca más cercana", texto: "Preguntad si hoy hay cuentos. Si no hay, elegid uno y lo leéis allí." },
+    ],
+  };
 
   const $ = (sel) => document.querySelector(sel);
   const params = new URLSearchParams(location.search);
@@ -130,6 +153,7 @@
     const lista = estado.eventos.filter((ev) => enCiudad(ev, estado.ciudad));
     const usos = new Map();
     const ultimoDia = new Map();
+    const ideasUsadas = new Set();
     let ciudadAnterior = "";
     estado.reparto = [];
     for (let n = 1; n <= 24; n++) {
@@ -153,9 +177,18 @@
         ultimoDia.set(k, n);
         ciudadAnterior = ciudadesDe(principal)[0] || "";
       }
-      const otros = principal ? candidatos.filter((o) => clavePlan(o) !== clavePlan(principal)) : candidatos;
-      estado.reparto[n] = { dia, principal, otros: otros.slice(0, 4) };
+      const idea = principal ? null : ideaDelDia(n, ideasUsadas);
+      const otros = principal ? candidatos.filter((o) => clavePlan(o) !== clavePlan(principal)) : [];
+      estado.reparto[n] = { dia, principal, idea, otros: otros.slice(0, 4) };
     }
+  }
+
+  function ideaDelDia(n, usadas) {
+    const bolsa = CULTURA[estado.ciudad] || CULTURA[""];
+    const libre = bolsa.find((idea) => !usadas.has(idea.titulo));
+    const idea = libre || bolsa[(n - 1) % bolsa.length];
+    usadas.add(idea.titulo);
+    return idea;
   }
 
   function pintarCiudades() {
@@ -195,7 +228,7 @@
     const vistas = abiertas();
     caja.innerHTML = "";
     for (const n of ORDEN) {
-      const { dia, principal } = estado.reparto[n];
+      const { dia, principal, idea } = estado.reparto[n];
       const b = document.createElement("button");
       b.type = "button";
       b.className = `casilla ${FORMA[n] || ""}`;
@@ -213,7 +246,7 @@
       } else if (yaAbierta) {
         b.classList.add("abierta");
         if (principal?.imagen) b.style.setProperty("--foto", `url("${principal.imagen.replace(/"/g, "%22")}")`);
-        etiqueta = principal ? principal.titulo : "Plan en casa";
+        etiqueta = principal ? principal.titulo : (idea ? idea.titulo : "Plan en casa");
         b.setAttribute("aria-label", `Casilla ${n}, abierta: ${etiqueta}`);
       } else {
         etiqueta = esHoy ? "¡Ábrela!" : "Sin abrir";
@@ -264,16 +297,23 @@
     const titulo = `<p class="ficha-dia">${escapar(capital(fechaLarga(dia)))}</p>`;
 
     if (!ev) {
-      const sitio = estado.ciudad ? ` en ${escapar(estado.ciudad)}` : "";
+      const idea = estado.reparto[n].idea;
+      const sitio = idea?.enlace
+        ? `<a class="boton" href="${escapar(idea.enlace)}" target="_blank" rel="noopener">Ver el sitio</a>`
+        : `<a class="boton" href="${AGENDA}" target="_blank" rel="noopener">Ver la agenda</a>`;
+      const donde = idea?.lugar
+        ? `<ul class="datos"><li><span class="icono" aria-hidden="true">⌖</span><span><strong>Dónde:</strong> ${escapar(idea.lugar)}</span></li></ul>`
+        : "";
       return `
         <div class="ficha-sin-foto">${n}</div>
         <div class="ficha">
           ${titulo}
-          <h2 id="ventana-titulo">Hoy, plan en familia</h2>
-          <p class="idea">${escapar(IDEAS[(n - 1) % IDEAS.length])}</p>
-          <p class="ficha-texto">Para este día todavía no tenemos un plan publicado${sitio}. Vamos subiendo planes nuevos a la agenda y la casilla se llenará sola.</p>
+          <h2 id="ventana-titulo">${escapar(idea ? idea.titulo : "Hoy, plan en familia")}</h2>
+          ${donde}
+          <p class="idea">${escapar(idea ? idea.texto : "Salid a ver las luces del barrio.")}</p>
+          <p class="ficha-texto">Este día no hay un plan publicado. Es una idea para salir, y si subimos uno a la agenda la casilla lo cambiará.</p>
           <div class="botones">
-            <a class="boton" href="${AGENDA}" target="_blank" rel="noopener">Ver la agenda</a>
+            ${sitio}
             <button class="boton secundario" type="button" data-compartir="${n}">Compartir</button>
           </div>
         </div>`;
@@ -347,9 +387,10 @@
   }
 
   async function compartir(n) {
-    const { principal } = estado.reparto[n];
+    const { principal, idea } = estado.reparto[n];
     const url = `${location.origin}${location.pathname}#dia-${n}`;
-    const titulo = principal ? `Casilla ${n}: ${principal.titulo}` : `Casilla ${n} del Calendario de Adviento`;
+    const nombre = principal ? principal.titulo : idea?.titulo;
+    const titulo = nombre ? `Casilla ${n}: ${nombre}` : `Casilla ${n} del Calendario de Adviento`;
     try {
       if (navigator.share) {
         await navigator.share({ title: titulo, text: "Calendario de Adviento de De Mami a Mami", url });
