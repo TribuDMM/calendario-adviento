@@ -402,6 +402,9 @@
       const d = detalles[i];
       const inicio = d && /^\d{4}-\d{2}-\d{2}/.test(d.event_start_date || "") ? d.event_start_date.slice(0, 10) : null;
       if (!inicio) return null;
+      // Sin foto o sin título no entra: la casilla se vería coja o en blanco.
+      // Mismo criterio que el script que prepara los datos.
+      if (!d.event_img_url || !limpiar(e.title?.rendered)) return null;
       const texto = limpiar(d.event_desc);
       return {
         id: e.id,

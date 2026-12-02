@@ -1,6 +1,6 @@
 {
  "anio": 2026,
- "ultimo_cambio_web": "2026-12-02T09:19:23",
+ "ultimo_cambio_web": "2026-12-02T09:41:07",
  "eventos": [
   {
    "id": 31997,
@@ -51,23 +51,6 @@
    "entradas": "",
    "organiza": "Talleres y Actividades para Niños",
    "texto": "Cazadores de dragones | Granada | 2026-09-13 Si buscas una experiencia fascinante para toda la familia, Cazadores de dragones llega a Granada para acercar la historia de la investigación de los dinosaurios de una forma dinámica y educativa. Los niños vivirán…",
-   "gratis": false
-  },
-  {
-   "id": 33970,
-   "titulo": "Tarde de juegos de mesa en sala infantil",
-   "enlace": "https://www.demamiamami.com/events/planastico-tarde-de-juegos-de-mesa-en-sala-infantil/",
-   "inicio": "2026-10-14",
-   "fin": "2026-12-31",
-   "hora": "16:00",
-   "hora_fin": null,
-   "lugar": "Granada",
-   "ciudad": "Granada",
-   "categoria": "Planes En Familia",
-   "imagen": "",
-   "entradas": "",
-   "organiza": "Talleres y Actividades para Niños",
-   "texto": "Tarde de juegos de mesa en sala infantil, en Granada, te espera para disfrutar descubriendo retos y risas en familia. Este plan ofrece un espacio seguro y ameno donde los peques se lanzarán a la diversión con juegos adaptados a su edad, aprenderán a compartir…",
    "gratis": false
   },
   {
@@ -565,7 +548,7 @@
   },
   {
    "id": 33924,
-   "titulo": "",
+   "titulo": "LOS TRES CERDITOS",
    "enlace": "https://www.demamiamami.com/events/lacochera-2728/",
    "inicio": "2026-12-06",
    "fin": "2026-12-06",
@@ -680,23 +663,6 @@
    "entradas": "",
    "organiza": "Talleres y Actividades para Niños",
    "texto": "Bazar navideño de Cáritas 2026 en Marbella es la cita solidaria que ya forma parte de la temporada festiva. Del 10 al 13 de diciembre, de 12:00 a 21:00, podrás acercarte al Palacio de Congresos de Marbella para apoyar una buena causa mientras disfrutas de un…",
-   "gratis": false
-  },
-  {
-   "id": 33979,
-   "titulo": "Gorgoritos en el Museo. Especial Navidad. La ciudad mágica",
-   "enlace": "https://www.demamiamami.com/events/planastico-gorgoritos-en-el-museo-especial-navidad-la-ciudad-magica/",
-   "inicio": "2026-12-12",
-   "fin": "2026-12-12",
-   "hora": "13:00",
-   "hora_fin": null,
-   "lugar": "",
-   "ciudad": "Granada",
-   "categoria": "Planes En Familia",
-   "imagen": "",
-   "entradas": "",
-   "organiza": "Talleres y Actividades para Niños",
-   "texto": "Gorgoritos en el Museo. Especial Navidad. La ciudad mágica es una experiencia musical y sensorial pensada para vivir la Navidad en familia. Imagina una ciudad que brilla y se llena de ritmo, color y ternura, donde los peques se sumergen en una historia mágica…",
    "gratis": false
   },
   {
@@ -1057,5 +1023,5 @@
    "gratis": false
   }
  ],
- "actualizado": "2026-12-02T08:26+01:00"
+ "actualizado": "2026-12-02T08:41+01:00"
 }

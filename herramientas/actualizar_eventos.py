@@ -186,13 +186,23 @@ def main():
         inicio, fin = guardado.get("inicio"), guardado.get("fin") or guardado.get("inicio")
         if not inicio:
             continue
+        # Sin foto o sin título no entra: la casilla del calendario se vería coja
+        # o en blanco. Lo de la foto pasa cuando el sitio de origen tampoco tiene
+        # cartel; lo del título, cuando un evento se creó mal. Si esto dejara un
+        # día sin plan, lo suyo es arreglar el evento en la web, no quitar el
+        # filtro: el aviso de abajo dice cuál es.
+        titulo = limpio(ev["title"]["rendered"])
+        if not guardado.get("imagen") or not titulo:
+            falta = "foto" if titulo else "título"
+            print(f"  sin {falta}, fuera del calendario: {ev['id']} {titulo or ev['link']}")
+            continue
         if fin < inicio:
             fin = inicio
         if dt.date.fromisoformat(fin) < desde or dt.date.fromisoformat(inicio) > hasta:
             continue
         eventos.append({
             "id": ev["id"],
-            "titulo": limpio(ev["title"]["rendered"]),
+            "titulo": titulo,
             "enlace": ev["link"],
             "inicio": inicio,
             "fin": fin,
