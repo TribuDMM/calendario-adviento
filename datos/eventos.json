@@ -1,6 +1,6 @@
 {
  "anio": 2026,
- "ultimo_cambio_web": "2026-12-02T09:41:07",
+ "ultimo_cambio_web": "2026-12-02T11:05:07",
  "eventos": [
   {
    "id": 31997,
@@ -358,6 +358,23 @@
    "organiza": "Talleres y Actividades para Niños",
    "texto": "Cuentacuentos «Gràcies mamà» con Kummerlin es una experiencia encantadora pensada para compartir momentos de lectura y magia en familia. Ven a la Biblioteca Metro (Torrent) y descubre una sesión especial donde las historias cobran vida y las imágenes se…",
    "gratis": true
+  },
+  {
+   "id": 34001,
+   "titulo": "Paisajes sensoriales en familia",
+   "enlace": "https://www.demamiamami.com/events/cajagranada-10229683047167/",
+   "inicio": "2026-12-04",
+   "fin": "2026-12-05",
+   "hora": "17:30",
+   "hora_fin": null,
+   "lugar": "Museo Memoria de Andalucía, Granada",
+   "ciudad": "Granada",
+   "categoria": "Planes En Familia",
+   "imagen": "https://www.demamiamami.com/wp-content/uploads/2026/12/cajagranada-10229683047167.png",
+   "entradas": "https://entradas.cajagranadafundacion.es/selection/event/date?productId=10229683047167&#038;lang=es",
+   "organiza": "Talleres y Actividades para Niños",
+   "texto": "Paisajes sensoriales en familia es una propuesta del Museo Memoria de Andalucía en Granada para público familiar, pensado especialmente para familias con bebés y niños de entre 12 meses y 6 años. En la sala 1, dedicada a la Diversidad de Paisajes, podrás…",
+   "gratis": false
   },
   {
    "id": 33919,
@@ -819,6 +836,23 @@
    "gratis": false
   },
   {
+   "id": 34003,
+   "titulo": "Bebelé “Sombras”",
+   "enlace": "https://www.demamiamami.com/events/cajagranada-10229704523917/",
+   "inicio": "2026-12-19",
+   "fin": "2026-12-19",
+   "hora": null,
+   "hora_fin": null,
+   "lugar": "Museo Memoria de Andalucía, Granada",
+   "ciudad": "Granada",
+   "categoria": "Planes En Familia",
+   "imagen": "https://www.demamiamami.com/wp-content/uploads/2026/12/cajagranada-10229704523917.jpg",
+   "entradas": "https://entradas.cajagranadafundacion.es/selection/event/date?productId=10229704523917&#038;lang=es",
+   "organiza": "Talleres y Actividades para Niños",
+   "texto": "Bebelé “Sombras\" es una experiencia pensada para familias con bebés de 6 a 36 meses que buscan descubrir la magia de las historias a través del juego sensorial. Nos adentramos en un desván lleno de objetos que proyectan sombras y colores, creando un escenario…",
+   "gratis": false
+  },
+  {
    "id": 33952,
    "titulo": "Duck Pond – Circa en Málaga: circo contemporáneo inspirado en El lago de los cisnes",
    "enlace": "https://www.demamiamami.com/events/mmalaga-130940/",
@@ -1023,5 +1057,5 @@
    "gratis": false
   }
  ],
- "actualizado": "2026-12-02T08:41+01:00"
+ "actualizado": "2026-12-02T10:13+01:00"
 }
