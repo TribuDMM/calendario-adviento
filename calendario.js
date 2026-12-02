@@ -19,33 +19,37 @@
   const DIAS = ["domingo", "lunes", "martes", "miércoles", "jueves", "viernes", "sábado"];
   // Si un día no queda un plan distinto, la casilla propone una salida.
   // No es un evento de la agenda: no lleva hora ni entradas inventadas.
+  const FOTO = "https://upload.wikimedia.org/wikipedia/commons/thumb";
+  const CARTEL = "https://es.web.img3.acsta.net/img/8f/e8/8fe8b608ec20d98ec4e84941dece21dd.jpg";
+  const PELI = "https://www.sensacine.com/peliculas/pelicula-1000018369/";
+  const TEXTO_PELI = "Ratones al ataque: Operación Navidad está en cines desde el 13 de noviembre. Es de dibujos, para todos los públicos, dura unos 80 minutos y va de una familia de ratones a la que se le tuerce la Navidad. El horario cambia, así que miradlo el mismo día.";
   const CULTURA = {
     Granada: [
-      { titulo: "Paseo por la Alhambra con niños", lugar: "Alhambra y Generalife, Granada", enlace: "https://www.alhambra-patronato.es/", texto: "Los jardines del Generalife se hacen sin prisa. Hay fuentes, setos y sitios para parar. Conviene mirar antes si hace falta entrada." },
-      { titulo: "Una peli infantil de Navidad en el cine", lugar: "El cine que tengáis cerca, Granada", texto: "Mirad la cartelera de hoy y elegid la de dibujos. Palomitas y, si apetece, el belén del centro al salir." },
-      { titulo: "Parque de las Ciencias", lugar: "Parque de las Ciencias, Granada", enlace: "https://www.parqueciencias.com/", texto: "Una mañana de museo para tocar y probar. Si el día está bueno, el exterior también da para un rato." },
-      { titulo: "Atardecer en el mirador de San Nicolás", lugar: "Mirador de San Nicolás, Albaicín", texto: "Subid con tiempo, parad a mirar la Alhambra y bajad por donde las piernas aguanten. El chocolate, al volver." },
-      { titulo: "Bajada por la Cuesta del Rey Chico", lugar: "Albaicín, Granada", texto: "Un paseo corto entre el Albaicín y el Paseo de los Tristes. Mejor de día y con calzado que no resbale." },
-      { titulo: "Tarde en el Parque García Lorca", lugar: "Parque Federico García Lorca, Granada", texto: "Para correr, merendar en un banco y volver a casa sin más plan. Sirve si el día anterior ya hubo espectáculo." },
-      { titulo: "Luces y belenes del centro", lugar: "Centro de Granada", texto: "Una vuelta por las calles del centro a ver luces y belenes. Cada uno elige el que más le guste y se vota al final." },
-      { titulo: "Jardines del Carmen de los Mártires", lugar: "Carmen de los Mártires, Granada", texto: "Jardines en alto, con vistas. Se recorren despacio y se acaba cuando los peques pidan merendar." },
-      { titulo: "Cuentos en la biblioteca", lugar: "La biblioteca más cercana, Granada", texto: "Pasad por la biblioteca del barrio y preguntaos si hoy hay cuentos. Si no hay, elegid uno y lo leéis allí mismo." },
+      { titulo: "Paseo por la Alhambra con niños", lugar: "Alhambra y Generalife, Granada", enlace: "https://www.alhambra-patronato.es/", imagen: `${FOTO}/2/26/View_of_Alhambra_from_gardens_of_Generalife-3.jpg/960px-View_of_Alhambra_from_gardens_of_Generalife-3.jpg`, texto: "Los jardines del Generalife se hacen sin prisa. Hay fuentes, setos y sitios para parar. Conviene mirar antes si hace falta entrada." },
+      { titulo: "Ratones al ataque: Operación Navidad", lugar: "Kinépolis Granada", enlace: PELI, imagen: CARTEL, texto: `${TEXTO_PELI} Hoy la ponen en Kinépolis.` },
+      { titulo: "Parque de las Ciencias", lugar: "Parque de las Ciencias, Granada", enlace: "https://www.parqueciencias.com/", imagen: `${FOTO}/5/51/Parque_de_las_Ciencias_de_Granada_%286290731423%29.jpg/960px-Parque_de_las_Ciencias_de_Granada_%286290731423%29.jpg`, texto: "Una mañana de museo para tocar y probar. Si el día está bueno, el exterior también da para un rato." },
+      { titulo: "Atardecer en el mirador de San Nicolás", lugar: "Mirador de San Nicolás, Albaicín", imagen: `${FOTO}/c/cf/Alhambra_evening_panorama_Mirador_San_Nicolas_sRGB-1.jpg/960px-Alhambra_evening_panorama_Mirador_San_Nicolas_sRGB-1.jpg`, texto: "Subid con tiempo, parad a mirar la Alhambra y bajad por donde las piernas aguanten. El chocolate, al volver." },
+      { titulo: "Bajada por la Cuesta del Rey Chico", lugar: "Albaicín, Granada", imagen: `${FOTO}/9/91/Alhambra_from_below_Paseo_de_los_Tristes_Granada_Spain.jpg/960px-Alhambra_from_below_Paseo_de_los_Tristes_Granada_Spain.jpg`, texto: "Un paseo corto entre el Albaicín y el Paseo de los Tristes. Mejor de día y con calzado que no resbale." },
+      { titulo: "Tarde en el Parque García Lorca", lugar: "Parque Federico García Lorca, Granada", imagen: "https://upload.wikimedia.org/wikipedia/commons/4/44/Parque_Federico_Garc%C3%ADa_Lorca%2C_Granada.jpg", texto: "Para correr, merendar en un banco y volver a casa sin más plan. Sirve si el día anterior ya hubo espectáculo." },
+      { titulo: "Luces y belenes del centro", lugar: "Centro de Granada", imagen: `${FOTO}/0/00/Christmas_lights.jpg/960px-Christmas_lights.jpg`, texto: "Una vuelta por las calles del centro a ver luces y belenes. Cada uno elige el que más le guste y se vota al final." },
+      { titulo: "Jardines del Carmen de los Mártires", lugar: "Carmen de los Mártires, Granada", imagen: `${FOTO}/d/d1/Jard%C3%ADn_de_El_Carmen_de_los_M%C3%A1rtires_%28Granada%29.jpg/960px-Jard%C3%ADn_de_El_Carmen_de_los_M%C3%A1rtires_%28Granada%29.jpg`, texto: "Jardines en alto, con vistas. Se recorren despacio y se acaba cuando los peques pidan merendar." },
+      { titulo: "Cuentos en la biblioteca", lugar: "Biblioteca de Andalucía, Granada", imagen: `${FOTO}/4/49/Biblioteca_de_Andaluc%C3%ADa.jpg/960px-Biblioteca_de_Andaluc%C3%ADa.jpg`, texto: "Pasad por la biblioteca y preguntaos si hoy hay cuentos. Si no hay, elegid uno y lo leéis allí mismo." },
     ],
     Málaga: [
-      { titulo: "La Alcazaba con niños", lugar: "Alcazaba, Málaga", texto: "Murallas, patios y vistas al puerto. Se hace en un rato corto y se baja andando hacia el centro." },
-      { titulo: "Una peli infantil de Navidad en el cine", lugar: "El cine que tengáis cerca, Málaga", texto: "Mirad la cartelera de hoy y elegid la de dibujos. Al salir, las luces del centro si todavía hay ganas." },
-      { titulo: "Paseo por el Palmeral de las Sorpresas", lugar: "Muelle Uno, Málaga", texto: "Un paseo llano junto al mar, con sitio para sentarse. Sirve aunque haga aire, si vais abrigados." },
-      { titulo: "Teatro Romano y una vuelta por el centro", lugar: "Teatro Romano, Málaga", texto: "Se mira desde fuera o se entra si está abierto. Luego, calle Larios hasta que alguien pida un chocolate." },
+      { titulo: "La Alcazaba con niños", lugar: "Alcazaba, Málaga", imagen: `${FOTO}/a/aa/Alcazaba%2C_M%C3%A1laga%2C_Espa%C3%B1a%2C_2023-05-20%2C_DD_12.jpg/960px-Alcazaba%2C_M%C3%A1laga%2C_Espa%C3%B1a%2C_2023-05-20%2C_DD_12.jpg`, texto: "Murallas, patios y vistas al puerto. Se hace en un rato corto y se baja andando hacia el centro." },
+      { titulo: "Ratones al ataque: Operación Navidad", lugar: "Yelmo o Multicines Rosaleda, Málaga", enlace: PELI, imagen: CARTEL, texto: `${TEXTO_PELI} En Málaga la ponen en Yelmo Plaza Mayor, Yelmo Vialia y la Rosaleda.` },
+      { titulo: "Paseo por el Palmeral de las Sorpresas", lugar: "Muelle Uno, Málaga", imagen: `${FOTO}/8/8a/Palmeral_de_las_Sorpresas%2C_Malaga_2023.jpg/960px-Palmeral_de_las_Sorpresas%2C_Malaga_2023.jpg`, texto: "Un paseo llano junto al mar, con sitio para sentarse. Sirve aunque haga aire, si vais abrigados." },
+      { titulo: "Teatro Romano y una vuelta por el centro", lugar: "Teatro Romano, Málaga", imagen: `${FOTO}/7/79/M%C3%A1laga_-_Teatro_Romano_y_Alcazaba_4.jpg/960px-M%C3%A1laga_-_Teatro_Romano_y_Alcazaba_4.jpg`, texto: "Se mira desde fuera o se entra si está abierto. Luego, calle Larios hasta que alguien pida un chocolate." },
     ],
     Valencia: [
-      { titulo: "Museo de las Ciencias con niños", lugar: "Ciudad de las Artes y las Ciencias, Valencia", enlace: "https://www.cac.es/", texto: "Una mañana para mirar y probar cosas. Si no da para todo el recinto, con el museo basta." },
-      { titulo: "Una peli infantil de Navidad en el cine", lugar: "El cine que tengáis cerca, Valencia", texto: "Mirad la cartelera de hoy y elegid la de dibujos. Mejor la sesión de la tarde, que la mañana da para el parque." },
-      { titulo: "Bici o paseo por el Jardín del Turia", lugar: "Jardín del Turia, Valencia", texto: "El río es llano y largo. Elegid un tramo corto, llevad agua y volved por donde habéis venido." },
-      { titulo: "Bioparc, si apetece un zoo", lugar: "Bioparc, Valencia", enlace: "https://bioparcvalencia.es/", texto: "Para un día entero. Mirad el horario antes de salir y dejad la comida resuelta." },
+      { titulo: "Museo de las Ciencias con niños", lugar: "Ciudad de las Artes y las Ciencias, Valencia", enlace: "https://www.cac.es/", imagen: `${FOTO}/6/64/Museo_Pr%C3%ADncipe_Felipe%2C_Ciudad_de_las_Artes_y_las_Ciencias%2C_Valencia%2C_Espa%C3%B1a%2C_2014-06-29%2C_DD_56.JPG/960px-Museo_Pr%C3%ADncipe_Felipe%2C_Ciudad_de_las_Artes_y_las_Ciencias%2C_Valencia%2C_Espa%C3%B1a%2C_2014-06-29%2C_DD_56.JPG`, texto: "Una mañana para mirar y probar cosas. Si no da para todo el recinto, con el museo basta." },
+      { titulo: "Ratones al ataque: Operación Navidad", lugar: "Los cines de Valencia", enlace: PELI, imagen: CARTEL, texto: `${TEXTO_PELI} En Valencia mirad Kinépolis, Yelmo, Cinesa, ABC u Ocine, que no está en todos.` },
+      { titulo: "Bici o paseo por el Jardín del Turia", lugar: "Jardín del Turia, Valencia", imagen: `${FOTO}/e/e2/Jard%C3%AD_del_T%C3%BAria_de_Val%C3%A8ncia%2C_riuet.JPG/960px-Jard%C3%AD_del_T%C3%BAria_de_Val%C3%A8ncia%2C_riuet.JPG`, texto: "El río es llano y largo. Elegid un tramo corto, llevad agua y volved por donde habéis venido." },
+      { titulo: "Bioparc, si apetece un zoo", lugar: "Bioparc, Valencia", enlace: "https://bioparcvalencia.es/", imagen: `${FOTO}/3/31/Bioparc_Valencia_II_%282787453634%29.jpg/960px-Bioparc_Valencia_II_%282787453634%29.jpg`, texto: "Para un día entero. Mirad el horario antes de salir y dejad la comida resuelta." },
     ],
     "": [
-      { titulo: "Una peli infantil de Navidad en el cine", lugar: "El cine que tengáis cerca", texto: "Mirad la cartelera de hoy y elegid la de dibujos." },
-      { titulo: "Luces del barrio", lugar: "Vuestro barrio", texto: "Salid a ver las luces y elegid entre todos el escaparate más bonito." },
+      { titulo: "Ratones al ataque: Operación Navidad", lugar: "El cine que tengáis cerca", enlace: PELI, imagen: CARTEL, texto: TEXTO_PELI },
+      { titulo: "Luces del barrio", lugar: "Vuestro barrio", imagen: `${FOTO}/0/00/Christmas_lights.jpg/960px-Christmas_lights.jpg`, texto: "Salid a ver las luces y elegid entre todos el escaparate más bonito." },
       { titulo: "Un belén para buscar el detalle", lugar: "El belén que tengáis más cerca", texto: "Visitad un belén y jugad a encontrar el animal más pequeño." },
       { titulo: "Cuentos en la biblioteca", lugar: "La biblioteca más cercana", texto: "Preguntad si hoy hay cuentos. Si no hay, elegid uno y lo leéis allí." },
     ],
@@ -245,7 +249,8 @@
         b.setAttribute("aria-label", `Casilla ${n}, cerrada. ${etiqueta}.`);
       } else if (yaAbierta) {
         b.classList.add("abierta");
-        if (principal?.imagen) b.style.setProperty("--foto", `url("${principal.imagen.replace(/"/g, "%22")}")`);
+        const foto = principal?.imagen || idea?.imagen;
+        if (foto) b.style.setProperty("--foto", `url("${foto.replace(/"/g, "%22")}")`);
         etiqueta = principal ? principal.titulo : (idea ? idea.titulo : "Plan en casa");
         b.setAttribute("aria-label", `Casilla ${n}, abierta: ${etiqueta}`);
       } else {
@@ -304,8 +309,11 @@
       const donde = idea?.lugar
         ? `<ul class="datos"><li><span class="icono" aria-hidden="true">⌖</span><span><strong>Dónde:</strong> ${escapar(idea.lugar)}</span></li></ul>`
         : "";
+      const fotoIdea = idea?.imagen
+        ? `<img class="ficha-foto" src="${escapar(idea.imagen)}" alt="" loading="lazy">`
+        : `<div class="ficha-sin-foto">${n}</div>`;
       return `
-        <div class="ficha-sin-foto">${n}</div>
+        ${fotoIdea}
         <div class="ficha">
           ${titulo}
           <h2 id="ventana-titulo">${escapar(idea ? idea.titulo : "Hoy, plan en familia")}</h2>
