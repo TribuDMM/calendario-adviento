@@ -111,7 +111,7 @@ def enlace_entradas(url):
     las agendas de las que sacamos los planes. Si no vale, devuelve "" y la ficha
     del calendario se queda sin el botón «Entradas».
     """
-    url = (url or "").strip()
+    url = html.unescape((url or "").strip())
     if not url or url.startswith(WEB):
         return ""
     host = (urllib.parse.urlsplit(url).hostname or "").lower()

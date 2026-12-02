@@ -77,7 +77,7 @@
   // de fuera (dentro ya está «Ver el plan») y no puede ser una agenda ajena.
   // Si no vale, devuelve "" y la ficha se queda sin el botón «Entradas».
   function enlaceEntradas(url) {
-    const limpio = String(url || "").trim();
+    const limpio = String(url || "").trim().replace(/&#0*38;/g, "&").replace(/&amp;/g, "&");
     if (!limpio || limpio.startsWith(WEB)) return "";
     let host;
     try {
