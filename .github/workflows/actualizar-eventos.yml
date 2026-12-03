@@ -1,10 +1,14 @@
 # Lee los eventos publicados en demamiamami.com y actualiza datos/eventos.json.
-# Corre sola cada 3 horas y también se puede lanzar a mano desde la pestaña Actions.
+# Corre sola y también se puede lanzar a mano desde la pestaña Actions.
+# GitHub no garantiza la hora de las tareas programadas (en este repositorio solo ejecutó una en
+# 30 horas), por eso hay dos avisos cada hora: si uno se pierde, el otro suele salir. Cada
+# ejecución dura medio minuto y solo sube datos si algo ha cambiado.
 name: Actualizar eventos
 
 on:
   schedule:
-    - cron: "17 */3 * * *"
+    - cron: "7 * * * *"
+    - cron: "37 * * * *"
   workflow_dispatch:
 
 permissions:

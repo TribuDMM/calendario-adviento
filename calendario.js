@@ -499,6 +499,31 @@
     if (m) abrir(Number(m[1]), false);
   }
 
+  // Los planes los renueva la tarea «Actualizar eventos» en GitHub, que deja el fichero al día
+  // en GitHub Pages. Si el calendario está en otro sitio (demamiamami.com), su copia local no se
+  // renueva sola: por eso se lee primero la de GitHub y la local queda de respaldo.
+  const DATOS_GITHUB = "https://tribudmm.github.io/calendario-adviento/datos/eventos.json";
+
+  // Marca que cambia cada 10 minutos: el navegador no se queda con una copia vieja
+  // y tampoco se pide el fichero en cada clic.
+  const marcaDeTiempo = () => Math.floor(Date.now() / 600000);
+
+  const sello = (d) => `${d?.ultimo_cambio_web || ""}|${d?.actualizado || ""}`;
+
+  async function cargarDatos() {
+    const local = () => conTiempo(`datos/eventos.json?v=${marcaDeTiempo()}`, 15000);
+    if (location.hostname.endsWith("github.io")) return local();
+    const [remoto, propio] = await Promise.allSettled([
+      conTiempo(`${DATOS_GITHUB}?v=${marcaDeTiempo()}`, 15000),
+      local(),
+    ]);
+    const validos = [remoto, propio]
+      .filter((r) => r.status === "fulfilled" && Array.isArray(r.value?.eventos) && r.value.eventos.length)
+      .map((r) => r.value);
+    if (!validos.length) throw new Error("sin datos");
+    return validos.sort((a, b) => sello(b).localeCompare(sello(a)))[0];
+  }
+
   async function empezar() {
     estado.hoy = hoyEnMadrid();
     const [a, m] = estado.hoy.split("-").map(Number);
@@ -506,7 +531,7 @@
 
     let datos = { eventos: [] };
     try {
-      datos = await conTiempo(`datos/eventos.json?v=${estado.hoy}-${new Date().getHours()}`, 15000);
+      datos = await cargarDatos();
     } catch {
       avisar("No se han podido cargar los planes");
     }
