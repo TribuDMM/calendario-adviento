@@ -1,6 +1,6 @@
 {
  "anio": 2026,
- "ultimo_cambio_web": "2026-12-02T11:25:42",
+ "ultimo_cambio_web": "2026-12-02T21:07:53",
  "eventos": [
   {
    "id": 31997,
@@ -326,23 +326,6 @@
    "gratis": true
   },
   {
-   "id": 33913,
-   "titulo": "FARÖ",
-   "enlace": "https://www.demamiamami.com/events/planastico-faro/",
-   "inicio": "2026-12-03",
-   "fin": "2026-12-03",
-   "hora": "11:00",
-   "hora_fin": null,
-   "lugar": "Granada",
-   "ciudad": "Granada",
-   "categoria": "Planes En Familia",
-   "imagen": "https://www.demamiamami.com/wp-content/uploads/2026/11/planastico-faro.webp",
-   "entradas": "",
-   "organiza": "Talleres y Actividades para Niños",
-   "texto": "FARÖ llega a Granada el 3 de diciembre de 2026 para invitar a las familias a vivir una experiencia teatral llena de imaginación y dulzura. Un farero llamado Conta cuida de la luz que acompaña a los barcos a regresar a casa, hasta que la llegada inesperada de…",
-   "gratis": false
-  },
-  {
    "id": 33884,
    "titulo": "Cuentacuentos «Gràcies mamà» con Kummerlin",
    "enlace": "https://www.demamiamami.com/events/menudo-cuentacuentos-gracies-mama-con-kummerlin-c3f219/",
@@ -358,6 +341,23 @@
    "organiza": "Talleres y Actividades para Niños",
    "texto": "Cuentacuentos «Gràcies mamà» con Kummerlin es una experiencia encantadora pensada para compartir momentos de lectura y magia en familia. Ven a la Biblioteca Metro (Torrent) y descubre una sesión especial donde las historias cobran vida y las imágenes se…",
    "gratis": true
+  },
+  {
+   "id": 33913,
+   "titulo": "FARÖ",
+   "enlace": "https://www.demamiamami.com/events/planastico-faro/",
+   "inicio": "2026-12-03",
+   "fin": "2026-12-03",
+   "hora": null,
+   "hora_fin": null,
+   "lugar": "Granada",
+   "ciudad": "Granada",
+   "categoria": "Planes En Familia",
+   "imagen": "https://www.demamiamami.com/wp-content/uploads/2026/11/planastico-faro.webp",
+   "entradas": "",
+   "organiza": "Talleres y Actividades para Niños",
+   "texto": "FARÖ llega a Granada el 3 de diciembre de 2026 para invitar a las familias a vivir una experiencia teatral llena de imaginación y dulzura. Un farero llamado Conta cuida de la luz que acompaña a los barcos a regresar a casa, hasta que la llegada inesperada de…",
+   "gratis": false
   },
   {
    "id": 34001,
@@ -1057,5 +1057,5 @@
    "gratis": false
   }
  ],
- "actualizado": "2026-12-02T10:27+01:00"
+ "actualizado": "2026-12-03T11:37+01:00"
 }
