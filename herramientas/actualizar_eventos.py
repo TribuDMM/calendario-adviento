@@ -22,7 +22,7 @@ SALIDA = RAIZ / "datos" / "eventos.json"
 CACHE = RAIZ / "datos" / "cache.json"
 MADRID = ZoneInfo("Europe/Madrid")
 AGENTE = "CalendarioAdvientoDMM/1.0 (+https://github.com/TribuDMM)"
-VERSION_CACHE = 3
+VERSION_CACHE = 4
 # Páginas de las que sacamos los planes. El calendario no enlaza nunca a ellas: si
 # el enlace de entradas apunta ahí, se deja vacío y la ficha se abre en De Mami a
 # Mami. Solo se guarda el enlace cuando lleva a la web oficial del sitio o a una
@@ -40,6 +40,12 @@ MESES = {m: i + 1 for i, m in enumerate(
 HORARIO = re.compile(
     r"Hora de Comienzo\s+\w+,\s+(\w+)\s+(\d{1,2}),\s+(\d{4})(?:\s+(\d{1,2}:\d{2})|\s+\d{1,2}(?![\d:]))?\s+"
     r"Hora de Finalizaci[oó]n\s+\w+,\s+(\w+)\s+(\d{1,2}),\s+(\d{4})(?:\s+(\d{1,2}:\d{2}))?")
+# Algunas fichas (las que trae Make con enlace de fuera) no muestran ese bloque
+# de horario. Ahí la única fecha de fin que hay está escrita en el texto, en la
+# línea «Cuándo: del 4 de diciembre al 10 de enero». Sin esto, el plan se guarda
+# como de un solo día y el calendario deja casillas vacías.
+CUANDO = re.compile(
+    r"Cuándo:\s*del\s+(\d{1,2})(?:\s+de\s+(\w+))?\s+al\s+(\d{1,2})\s+de\s+(\w+)", re.I)
 
 
 def pedir(url, intentos=4, es_json=True):
@@ -56,12 +62,35 @@ def pedir(url, intentos=4, es_json=True):
             time.sleep(3 * (n + 1))
 
 
-def horario_de_la_ficha(enlace):
+def fin_del_texto(pagina, inicio):
+    """La fecha de fin sacada de la línea «Cuándo» del texto de la ficha.
+
+    Devuelve None si no la pone o si no cuadra. Si el mes del final es anterior
+    al del principio, es que cambia de año (del 20 de noviembre al 6 de enero).
+    """
+    m = CUANDO.search(pagina)
+    if not m or not inicio:
+        return None
+    dia_fin, mes_fin = int(m.group(3)), (m.group(4) or "").lower()
+    if mes_fin not in MESES:
+        return None
+    arranque = dt.date.fromisoformat(inicio)
+    anio = arranque.year + 1 if MESES[mes_fin] < arranque.month else arranque.year
+    try:
+        fin = dt.date(anio, MESES[mes_fin], dia_fin)
+    except ValueError:
+        return None
+    return fin.isoformat() if fin >= arranque else None
+
+
+def horario_de_la_ficha(enlace, inicio=None):
     """La ficha pública trae «Hora de Comienzo» y «Hora de Finalización» completas."""
     pagina, _ = pedir(enlace, es_json=False)
-    m = HORARIO.search(limpio(pagina))
+    pagina = limpio(pagina)
+    m = HORARIO.search(pagina)
     if not m:
-        return None
+        fin = fin_del_texto(pagina, inicio)
+        return {"fin": fin, "hora": None, "hora_fin": None} if fin else None
     mi, di, ai, hi, mf, df, af, hf = m.groups()
     if mi.lower() not in MESES or mf.lower() not in MESES:
         return None
@@ -173,7 +202,7 @@ def main():
         if guardado.get("v") != VERSION_CACHE:
             if guardado.get("inicio"):
                 try:
-                    horario = horario_de_la_ficha(ev["link"])
+                    horario = horario_de_la_ficha(ev["link"], guardado["inicio"])
                 except Exception as e:
                     print(f"  sin ficha {ev['id']}: {e}", file=sys.stderr)
                     horario = None
