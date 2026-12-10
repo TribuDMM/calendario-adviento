@@ -113,6 +113,18 @@ def todos(ruta, campos):
         pagina += 1
 
 
+def foto_destacada(media_id):
+    """Dirección de la imagen destacada de un evento, o "" si no se puede leer."""
+    if not media_id:
+        return ""
+    try:
+        datos, _ = pedir(f"{WEB}/wp-json/wp/v2/media/{media_id}?_fields=source_url")
+        return datos.get("source_url") or ""
+    except Exception as e:
+        print(f"  sin foto {media_id}: {e}", file=sys.stderr)
+        return ""
+
+
 def limpio(texto):
     texto = html.unescape(re.sub(r"<[^>]+>", " ", texto or ""))
     return re.sub(r"\s+", " ", texto).strip()
@@ -165,11 +177,12 @@ def main():
     cache = json.loads(CACHE.read_text()) if CACHE.exists() else {}
     ciudades = {t["id"]: limpio(t["name"]) for t in todos("event-location", "id,name")}
     tipos = {t["id"]: limpio(t["name"]) for t in todos("event-type", "id,name")}
-    lista = todos("events", "id,modified,link,title,event-location,event-type")
+    lista = todos("events", "id,modified,link,title,event-location,event-type,featured_media")
     print(f"{len(lista)} eventos en la web")
 
     nuevos, fichas, eventos, ultimo = 0, 0, [], ""
     for ev in lista:
+        det = {}
         clave = str(ev["id"])
         ultimo = max(ultimo, ev.get("modified") or "")
         guardado = cache.get(clave)
@@ -182,6 +195,18 @@ def main():
             # La web devuelve false para los eventos que ya han pasado.
             if not isinstance(det, dict):
                 det = {}
+            if not det and guardado and guardado.get("inicio"):
+                # Un plan pasado que ya teníamos: nos quedamos con lo de antes
+                # y solo cogemos su foto nueva. Si no, al cambiarle la foto se
+                # caería del calendario.
+                guardado = dict(guardado, modified=ev.get("modified"))
+                foto = foto_destacada(ev.get("featured_media"))
+                if foto:
+                    guardado["imagen"] = foto
+                det = None
+        if det is None:
+            pass
+        elif not guardado or guardado.get("modified") != ev.get("modified"):
             inicio = fecha(det.get("event_start_date"))
             guardado = {
                 "modified": ev.get("modified"),
