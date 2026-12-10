@@ -2,6 +2,12 @@
   "use strict";
 
   const WEB = "https://www.demamiamami.com";
+  // La copia que está subida a demamiamami.com se sube a mano por FTP, así que sus
+  // planes se quedarían como el día que se subió. Para que no pase, esa copia lee
+  // los planes del calendario de GitHub, que se revisa solo cada tres horas. Si
+  // GitHub no contestara, tira de su propia copia y al menos enseña algo.
+  const PLANES_AL_DIA = "https://tribudmm.github.io/calendario-adviento/datos/eventos.json";
+  const COPIA_SUBIDA_A_MANO = location.hostname.endsWith("demamiamami.com");
   const AGENDA = `${WEB}/eventos-y-actividades-para-ninos/`;
   // Páginas de las que sacamos los planes. El calendario no enlaza nunca a ellas:
   // si el enlace de entradas apunta ahí, no se pone el botón «Entradas» y el plan
@@ -513,11 +519,21 @@
     estado.anio = m >= 10 ? a : a - 1;
 
     let datos = { eventos: [] };
-    try {
-      datos = await conTiempo(`datos/eventos.json?v=${estado.hoy}-${new Date().getHours()}`, 15000);
-    } catch {
-      avisar("No se han podido cargar los planes");
+    const sello = `v=${estado.hoy}-${new Date().getHours()}`;
+    const fuentes = COPIA_SUBIDA_A_MANO
+      ? [`${PLANES_AL_DIA}?${sello}`, `datos/eventos.json?${sello}`]
+      : [`datos/eventos.json?${sello}`];
+    let cargado = false;
+    for (const fuente of fuentes) {
+      try {
+        datos = await conTiempo(fuente, 15000);
+        cargado = true;
+        break;
+      } catch {
+        /* probamos con la siguiente */
+      }
     }
+    if (!cargado) avisar("No se han podido cargar los planes");
     if (datos.anio) estado.anio = datos.anio;
     estado.eventos = datos.eventos || [];
     if (datos.actualizado) {
