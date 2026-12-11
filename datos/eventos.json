@@ -1,6 +1,6 @@
 {
  "anio": 2026,
- "ultimo_cambio_web": "2026-12-10T23:18:28",
+ "ultimo_cambio_web": "2026-12-11T19:06:34",
  "eventos": [
   {
    "id": 31997,
@@ -989,6 +989,23 @@
    "gratis": false
   },
   {
+   "id": 34395,
+   "titulo": "Taller navideño para niños",
+   "enlace": "https://www.demamiamami.com/events/taller-navideno-para-ninos/",
+   "inicio": "2026-12-12",
+   "fin": "2026-12-18",
+   "hora": "15:30",
+   "hora_fin": "18:00",
+   "lugar": "Monasterio de San Bernardo, Calle Gloria 4, Granada",
+   "ciudad": "Granada",
+   "categoria": "Talleres Infantiles",
+   "imagen": "https://www.demamiamami.com/wp-content/uploads/2026/12/taller-navideno-para-ninos.jpg",
+   "entradas": "",
+   "organiza": "Información fiable y actualizada.",
+   "texto": "Una tarde de dibujo, merienda y Navidad con la Alhambra enfrente. Taller navideño para niños en el Monasterio de San Bernardo, en Granada. Los peques dibujan la Alhambra del natural, meriendan al sol y crean su tarjeta navideña. Hay dos sesiones: el sábado 12…",
+   "gratis": false
+  },
+  {
    "id": 33981,
    "titulo": "Bella y Bestia: más allá del cuento",
    "enlace": "https://www.demamiamami.com/events/planastico-bella-y-bestia-mas-alla-del-cuento-1/",
@@ -1822,5 +1839,5 @@
    "gratis": false
   }
  ],
- "actualizado": "2026-12-10T22:19+01:00"
+ "actualizado": "2026-12-12T00:25+01:00"
 }
