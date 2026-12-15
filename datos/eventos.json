@@ -1,6 +1,6 @@
 {
  "anio": 2026,
- "ultimo_cambio_web": "2026-12-11T19:06:34",
+ "ultimo_cambio_web": "2026-12-15T13:48:19",
  "eventos": [
   {
    "id": 31997,
@@ -1244,6 +1244,40 @@
    "gratis": false
   },
   {
+   "id": 34426,
+   "titulo": "Salvar la Navidad: el Grinch en la fábrica de Papá Noel",
+   "enlace": "https://www.demamiamami.com/events/cullar-vega-2026-salvar-la-navidad/",
+   "inicio": "2026-12-18",
+   "fin": "2026-12-21",
+   "hora": "17:00",
+   "hora_fin": "20:00",
+   "lugar": "Neverland, Cúllar Vega, Granada",
+   "ciudad": "Granada",
+   "categoria": "Planes En Familia",
+   "imagen": "https://www.demamiamami.com/wp-content/uploads/2026/12/cullar-vega-2026-salvar-la-navidad.jpg",
+   "entradas": "",
+   "organiza": "Talleres y Actividades para Niños",
+   "texto": "¿El Grinch se ha colado en la fábrica de juguetes y hacen falta ayudantes? En Neverland , en Cúllar Vega, los niños entran en la fábrica de Papá Noel convertidos en ayudantes de los elfos y tienen que superar las pruebas para salvar la Navidad. Papá Noel baja…",
+   "gratis": false
+  },
+  {
+   "id": 34421,
+   "titulo": "Zambomba flamenca de Algarabía",
+   "enlace": "https://www.demamiamami.com/events/gojar-2026-zambomba-flamenca-algarabia/",
+   "inicio": "2026-12-18",
+   "fin": "2026-12-18",
+   "hora": "19:00",
+   "hora_fin": "21:00",
+   "lugar": "Pista polideportiva del colegio, Gójar, Granada",
+   "ciudad": "Granada",
+   "categoria": "Planes En Familia",
+   "imagen": "https://www.demamiamami.com/wp-content/uploads/2026/12/gojar-2026-zambomba-flamenca-algarabia.jpg",
+   "entradas": "",
+   "organiza": "Talleres y Actividades para Niños",
+   "texto": "¿Os apetece empezar la Navidad con palmas y villancicos flamencos? En Gójar, el grupo Algarabía abre el programa navideño del municipio con su zambomba de Navidad, al aire libre, en la pista polideportiva del colegio. Es el primero de los cinco planes que el…",
+   "gratis": false
+  },
+  {
    "id": 34217,
    "titulo": "Danza: El Cascanueces (18 dic, 20h)",
    "enlace": "https://www.demamiamami.com/events/murcia-2026-danza-el-cascanueces/",
@@ -1275,6 +1309,23 @@
    "entradas": "",
    "organiza": "Talleres y Actividades para Niños",
    "texto": "¿Listos para cantar y bailar juntos en Málaga? El plan reúne a Luli Pampín en el Palacio de Deportes Martín Carpena con un espectáculo familiar de gran formato, lleno de música en directo, baile y visuales impactantes. Es ideal para disfrutar en familia, con…",
+   "gratis": false
+  },
+  {
+   "id": 34422,
+   "titulo": "Paseo navideño por las calles de Granada",
+   "enlace": "https://www.demamiamami.com/events/gojar-2026-paseo-navideno-granada/",
+   "inicio": "2026-12-19",
+   "fin": "2026-12-19",
+   "hora": "11:00",
+   "hora_fin": "13:00",
+   "lugar": "Fuente de las Batallas, Granada",
+   "ciudad": "Granada",
+   "categoria": "Planes En Familia",
+   "imagen": "https://www.demamiamami.com/wp-content/uploads/2026/12/gojar-2026-paseo-navideno-granada.jpg",
+   "entradas": "",
+   "organiza": "Talleres y Actividades para Niños",
+   "texto": "¿Sabéis de dónde vienen el belén y el árbol de Navidad? Visita cultural guiada por rincones emblemáticos de Granada , con salida desde la Fuente de las Batallas. Durante el recorrido se explica el origen de los belenes, del árbol de Navidad y de otras…",
    "gratis": false
   },
   {
@@ -1567,6 +1618,23 @@
    "gratis": false
   },
   {
+   "id": 34423,
+   "titulo": "Magia: Mago Voty",
+   "enlace": "https://www.demamiamami.com/events/gojar-2026-mago-voty/",
+   "inicio": "2026-12-23",
+   "fin": "2026-12-23",
+   "hora": "12:00",
+   "hora_fin": "13:30",
+   "lugar": "Teatro Municipal de Gójar, Granada",
+   "ciudad": "Granada",
+   "categoria": "Planes En Familia",
+   "imagen": "https://www.demamiamami.com/wp-content/uploads/2026/12/gojar-2026-mago-voty.jpg",
+   "entradas": "",
+   "organiza": "Talleres y Actividades para Niños",
+   "texto": "¿Un espectáculo de magia con la banda de música tocando en directo? El Mago Voty llega al Teatro Municipal de Gójar con un espectáculo de magia para toda la familia, acompañado sobre el escenario por la banda de música. Es a mediodía, en plenas vacaciones…",
+   "gratis": false
+  },
+  {
    "id": 33993,
    "titulo": "Luli Pampín – Millones de Gracias",
    "enlace": "https://www.demamiamami.com/events/planastico-luli-pampin-millones-de-gracias/",
@@ -1754,6 +1822,23 @@
    "gratis": false
   },
   {
+   "id": 34424,
+   "titulo": "Teatro: Aladín y la lámpara maravillosa",
+   "enlace": "https://www.demamiamami.com/events/gojar-2026-aladin-lampara-maravillosa/",
+   "inicio": "2026-12-26",
+   "fin": "2026-12-26",
+   "hora": "19:00",
+   "hora_fin": "20:30",
+   "lugar": "Teatro Municipal de Gójar, Granada",
+   "ciudad": "Granada",
+   "categoria": "Planes En Familia",
+   "imagen": "https://www.demamiamami.com/wp-content/uploads/2026/12/gojar-2026-aladin.jpg",
+   "entradas": "",
+   "organiza": "Talleres y Actividades para Niños",
+   "texto": "¿Y si frotáis la lámpara y de verdad todo puede cambiar? En la Luna Teatro Educativo trae al Teatro Municipal de Gójar su versión de Aladín y la lámpara maravillosa , con vestuario y escenografía de las mil y una noches. Función de tarde del sábado 26, justo…",
+   "gratis": false
+  },
+  {
    "id": 33726,
    "titulo": "JABETÍN TEATRO «PINOCHO»",
    "enlace": "https://www.demamiamami.com/events/jabetin-teatro-pinocho-2/",
@@ -1805,6 +1890,23 @@
    "gratis": false
   },
   {
+   "id": 34425,
+   "titulo": "Cuentacuentos: El leñador y Nisse",
+   "enlace": "https://www.demamiamami.com/events/gojar-2026-el-lenador-y-nisse/",
+   "inicio": "2026-12-29",
+   "fin": "2026-12-29",
+   "hora": "12:00",
+   "hora_fin": "13:00",
+   "lugar": "Teatro Municipal de Gójar, Granada",
+   "ciudad": "Granada",
+   "categoria": "Planes En Familia",
+   "imagen": "https://www.demamiamami.com/wp-content/uploads/2026/12/gojar-2026-el-lenador-y-nisse.jpg",
+   "entradas": "",
+   "organiza": "Talleres y Actividades para Niños",
+   "texto": "¿Conocéis a Nisse, la duende que cuida de la Navidad? Paloal’Arte presenta en el Teatro Municipal de Gójar El leñador y Nisse, la duende de Navidad , una sesión de cuentacuentos y animación a la lectura. Cierra el programa navideño del municipio, ya casi en…",
+   "gratis": false
+  },
+  {
    "id": 33999,
    "titulo": "Tributo Frozen – El Musical",
    "enlace": "https://www.demamiamami.com/events/planastico-tributo-frozen-el-musical/",
@@ -1839,5 +1941,5 @@
    "gratis": false
   }
  ],
- "actualizado": "2026-12-12T00:25+01:00"
+ "actualizado": "2026-12-15T13:00+01:00"
 }
